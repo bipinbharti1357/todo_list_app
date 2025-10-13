@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-
 import '../models/task.dart';
 
 class TodoController extends GetxController {
@@ -10,13 +9,11 @@ class TodoController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // Load saved tasks
     List? storedTasks = storage.read<List>('tasks');
     if (storedTasks != null) {
       tasks.value = storedTasks.map((e) => Task.fromJson(e)).toList();
     }
 
-    // Listen for changes & save
     ever(tasks, (_) {
       storage.write('tasks', tasks.map((e) => e.toJson()).toList());
     });
@@ -26,6 +23,21 @@ class TodoController extends GetxController {
     if (title.isNotEmpty) {
       tasks.add(Task(title: title));
     }
+  }
+
+  // 🔥 New method with details
+  void addTaskWithDetails({
+    required String title,
+    DateTime? date,
+    String? time,
+    String? category,
+  }) {
+    tasks.add(Task(
+      title: title,
+      date: date,
+      time: time,
+      category: category,
+    ));
   }
 
   void toggleTask(int index) {
